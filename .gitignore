@@ -1,0 +1,25 @@
+# =========================================================================
+# SECURITY & SENSITIVE LOCAL ARTIFACTS
+# =========================================================================
+# Block our custom authentication session profile and tracking tokens
+automation_profile/
+
+# Block any local configurations containing private filepaths or custom tweaks
+# (Optional: Only ignore this if you ever decide to add cleartext passwords inside it)
+# framework.config.ts
+
+# =========================================================================
+# PLAYWRIGHT & SYSTEM DEFAULT EXCLUSIONS
+# =========================================================================
+# Dependency modules directory
+node_modules/
+
+# Local test execution artifacts, traces, and video recordings
+test-results/
+playwright-report/
+blob-report/
+playwright/.local-browsers/
+
+# Operating system metadata caches
+.DS_Store
+Thumbs.db
