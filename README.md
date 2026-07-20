@@ -1,46 +1,63 @@
-# Playwright Multi-Tab E2E Automation Frame (Proof of Concept)
+# Speed-Demon 🎭
 
-This repository is an isolated, educational End-to-End (E2E) UI traversal layout designed to test the architectural capabilities, performance limits, and multi-tab state synchronization tracking mechanisms of the **Playwright automation engine**.
+A smart automation helper designed to cut down the time it takes to secure tickets for popular shows at Jaunais Rīgas Teātris (JRT). 
 
-## Project Objective
-The primary scope of this technical demonstration is to analyze and validate:
-* **Dynamic Viewport Adaptability:** Programmatically identifying and interacting with responsive components changing across different computer form-factors and laptop screen limits.
-* **Persistent Authentication Lifecycle:** Managing user session token persistence securely across automated environments to eliminate repeated login loops during complex checkouts.
-* **Asynchronous Multi-Tab Interception:** Capturing third-party popup redirects dynamically at runtime and instantly inheriting configurations across parallel window boundaries.
+## What This Project Solves
+* **Skip the Login Loop:** Logging into a Google account during a high-demand ticket drop is a bottleneck. This tool logs you in once securely on your local machine and saves your session so you are already authenticated when the tickets drop.
+* **Instant Redirection Handoff:** The second the script jumps from JRT to the ticketing platform (`bilesuparadize.lv`), it instantly hands control over to a new tab without losing speed or context.
 
 ---
 
-## Repository Disclaimer
+## How It Works (Project Operation)
+
+1. **The Setup:** The engine launches a Chrome browser and heads straight to the JRT "repertuārs" page.
+2. **The Search:** It looks for the specific performance you set in your `framework.config.ts` (e.g., `targetPerformance: 'Lai Dievs stāv tev klāt, tu, nabaga cietēj!'`) and clicks into it.
+3. **The Hover & Click:** It targets the first upcoming date that isn't sold out, hovers to reveal the hidden purchase button, clicks it, and intercepts the redirect to `bilesuparadize.lv`.
+
 > [!IMPORTANT]
-> This repository is developed **strictly for educational research, quality assurance training, and UI capability evaluation**. It does not perform unattended, fully automated purchasing, nor does it attempt to bypass secure user gates. All processing halts safely at standard thresholds to allow human takeover validation.
+> **First Run (User Takeover):** 
+> If this is your first time running the script, the automation will pause on the Biļešu Paradīze page. Click **"Pierakstīties"**, choose your Google sign-in method, and log in completely. Playwright will automatically save your session data inside the local `/automation_profile` folder.
+
+4. **The Speed-Demon Run:** 
+   On all future runs, Chrome uses your saved login session automatically. When the ticket pool opens, the script races through JRT, bounces to Biļešu Paradīze, instantly clicks the **"Pirkt biļetes"** button, and halts. 
+   
+   **The only thing left for you to do is select your seats and check out!**
 
 ---
 
-## Project Structural Design
+## Folder Structure
 
 ```text
 ├── tests/
-│   └── dynamic_purchase.spec.ts  # Isolated script handling structural logic loops
-├── framework.config.ts           # Decoupled operational inputs and profile metadata
-├── automation_profile/           # (Local-Only) State directories for tracking cookies
-├── playwright.config.ts          # Default global execution parameters
-└── README.md                     # Framework system documentation
+│   └── dynamic_purchase.spec.ts  # The main automation script handling the browser logic
+├── framework.config.ts           # Config file where you set your target play name
+├── automation_profile/           # (Local-Only) Hidden folder that stores your login cookies
+├── playwright.config.ts          # Global Playwright execution parameters
+└── README.md                     # This documentation file
 ```
 
 ## System setup guide
-1. Clone the project and verify your node dependencies are current:
-2. npm install
-3. npx playwright install chrome
+1. Clone the repository to your local machine.
+2. Open your terminal in the project directory and install the project dependencies:
+```Bash
+npm install
+```
+3. Install the Chrome browser binaries for Playwright:
+```Bash
+npx playwright install chrome
+```
+4. Run the automation engine in open desktop (headed) mode:
+```Bash
+npx playwright test --project=e2e_chromium --headed
+```
 
-To execute the automation framework context in an open desktop canvas layout mode, trigger the local test runner:
-4. npx playwright test --project=e2e_chromium --headed
+---
 
-## Authentication Configuration
-> [!IMPORTANT]
->To bypass automated security restrictions seamlessly, the framework initializes using a secure local persistence module (./automation_profile).
+## Disclaimer & Pro-Tip
 
->On the initial initialization run, the script will halt at the secondary checkout panel.
+[!TIP]
+If your primary goal is absolute maximum speed to beat a massive ticket drop, you are much better off scraping/finding the direct event URL on bilesuparadize.lv ahead of time and pointing a script directly there, skipping the JRT site entirely.
 
->Complete your standard authentication layout securely manually once.
+This repository was developed strictly for educational research, quality assurance testing, and UI capability evaluation. It does not perform unattended or fully automated ticket scalping, nor does it attempt to bypass secure user gates or bot detection mechanisms. All processing halts safely at checkout to allow manual human completion.
 
->Playwright writes your secure tokens directly to the local project container. All future system executions will load automatically recognized and authenticated.
+---

@@ -45,20 +45,41 @@ test('Dynamic Repertoire Traversal and Ticket Platform Handoff', async () => {
   await performanceLink.click();
   await expect(page).not.toHaveURL(/.*\/repertuars/);
 
-  // Step 4: Responsive Buy Button Verification & Click Selection
-  const desktopSpanButton = page.getByText('PIRKT BIĻETI', { exact: true }).first();
-  const responsiveLinkButton = page.getByRole('link', { name: 'PIRKT', exact: true }).first();
+  // // Step 4: Responsive Buy Button Verification & Click Selection
+  // const desktopSpanButton = page.getByText('PIRKT BIĻETI', { exact: true }).first();
+  // const responsiveLinkButton = page.getByRole('link', { name: 'PIRKT', exact: true }).first();
+  // const ticketLinkButton = page.locator('.row-wrapper a.pirkt-btn').first();
+
+  // // Establish event listener for the external tab redirection vector
+  // const popupPromise = page.waitForEvent('popup');
+
+  // if (await desktopSpanButton.isVisible()) {
+  //   console.log('[ROUTING] Desktop element template identified. Initiating dispatch...');
+  //   await desktopSpanButton.click();
+  // } else {
+  //   console.log('[ROUTING] Responsive element template identified. Initiating dispatch...');
+  //   await responsiveLinkButton.click();
+  // }
+
+  // Step 4: Locate the first chronological performance row that isn't sold out
+  console.log('[ROUTING] Filtering performance matrix for active date containers...');
+  
+  // 1. Target the 'pirkt' interactive block inside the first row that is NOT sold out
+  const targetPurchaseBlock = page.locator('.row-wrapper')
+    .filter({ hasNotText: 'IZPĀRDOTS' })
+    .locator('.pirkt')
+    .first();
 
   // Establish event listener for the external tab redirection vector
   const popupPromise = page.waitForEvent('popup');
 
-  if (await desktopSpanButton.isVisible()) {
-    console.log('[ROUTING] Desktop element template identified. Initiating dispatch...');
-    await desktopSpanButton.click();
-  } else {
-    console.log('[ROUTING] Responsive element template identified. Initiating dispatch...');
-    await responsiveLinkButton.click();
-  }
+  // 2. Explicitly hover to trigger the "PIRKT BIĻETI" CSS/JS layout shift
+  console.log('[ROUTING] Hovering over purchase container to activate button template...');
+  await targetPurchaseBlock.hover();
+
+  // 3. Execute the click sequence directly on the activated button link
+  console.log('[ROUTING] Executing handoff sequence on first active chronological target...');
+  await targetPurchaseBlock.locator('a.pirkt-btn').click();
 
   // Step 5: Capture External Tab and Normalize Display Layout
   console.log('[POPUP] Intercepting transactional platform window callback...');
@@ -71,9 +92,9 @@ test('Dynamic Repertoire Traversal and Ticket Platform Handoff', async () => {
 
   // Step 6: Target Schedule Layout Grid Mapping
   console.log('[SCHEDULE] Isolating actionable transaction target selection on ticketing platform...');
-  const pirktTicketButton = ticketPage.locator(':text-is("PIRKT")').first();
+  const pirktTicketButton = ticketPage.locator(':text-is("Pirkt biļetes")').first();
   
-  await pirktTicketButton.waitFor({ state: 'visible', timeout: 10000 });
+  await pirktTicketButton.waitFor({ state: 'visible', timeout: 0 });
   console.log('[SELECTION] Execution link active. Simulating secure transaction click...');
   await pirktTicketButton.click({ force: true });
 

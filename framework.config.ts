@@ -1,6 +1,6 @@
 export const FrameworkInput = {
   // Target play selection parameters
-  targetPerformance: 'MAZĀS LAPSAS',
+  targetPerformance: 'Lai Dievs stāv tev klāt, tu, nabaga cietēj!',
   
   // Execution runtime settings
   humanTakeoverMode: true,
